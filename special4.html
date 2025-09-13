@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Galaxy Love</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Trebuchet MS', sans-serif;
+      color: white;
+      overflow-x: hidden;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      min-height: 300vh;
+      position: relative;
+    }
+
+    /* Background nebula effect */
+    body::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(138,43,226,0.4), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(72,61,139,0.4), transparent 60%),
+                  radial-gradient(circle at 50% 80%, rgba(255,105,180,0.3), transparent 70%);
+      z-index: 0;
+      animation: floatNebula 20s infinite alternate;
+    }
+    @keyframes floatNebula {
+      from { transform: translate(0, 0); }
+      to { transform: translate(50px, -50px); }
+    }
+
+    /* Twinkling stars */
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-size: 2em;
+      text-align: center;
+      flex-direction: column;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+
+    /* Star buttons */
+    .star-button {
+      margin-top: 20px;
+      width: 30px;
+      height: 30px;
+      background: radial-gradient(circle, #fffacd 40%, #ffd700 70%, #ffa500 100%);
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ffd700, 0 0 40px #ffa500;
+      animation: glow 1.5s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #ffd700; }
+      to { box-shadow: 0 0 25px #ffa500; }
+    }
+
+    /* Hidden words */
+    .hidden-word {
+      display: none;
+      margin-left: 10px;
+      font-weight: bold;
+      color: #FFD700;
+      text-shadow: 0 0 15px #FFD700, 0 0 30px #FFA500;
+      transition: opacity 1s ease-in-out;
+      opacity: 0;
+    }
+    .hidden-word.show {
+      display: inline;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Stars background -->
+  <script>
+    // Generate stars with random size and twinkle speed
+    for (let i = 0; i < 180; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 3 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 300 + 'vh';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <!-- Scrollable sections -->
+  <section>
+    I love you from the furthest star in the 
+    <div>
+      <button class="star-button" onclick="showWord('northWord')"></button>
+      <span id="northWord" class="hidden-word">North</span>
+    </div>
+  </section>
+
+  <section>
+    To the furthest star in the 
+    <div>
+      <button class="star-button" onclick="showWord('westWord')"></button>
+      <span id="westWord" class="hidden-word">West</span>
+    </div>
+  </section>
+
+  <section>
+    And every constellation in between ✨
+  </section>
+
+  <script>
+    function showWord(id) {
+      const word = document.getElementById(id);
+      word.classList.add("show");
+    }
+  </script>
+
+</body>
+</html>
